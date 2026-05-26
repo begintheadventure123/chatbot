@@ -1,0 +1,1 @@
+"""SALW dashboard domain implementation."""

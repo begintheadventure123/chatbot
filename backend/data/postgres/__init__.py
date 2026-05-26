@@ -1,0 +1,1 @@
+"""Postgres structured data access."""

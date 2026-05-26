@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dashboard-data-sync
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: dashboard-data-sync
+              image: <REGISTRY>/standard-chatbot:<TAG>
+              command: ["python", "-m", "jobs.data_sync.sync_dashboard"]
+              envFrom:
+                - secretRef:
+                    name: chatbot-runtime-secrets
+              resources:
+                requests:
+                  cpu: 500m
+                  memory: 1Gi
+                limits:
+                  cpu: "1"
+                  memory: 2Gi

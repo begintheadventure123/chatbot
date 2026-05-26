@@ -1,0 +1,17 @@
+[
+  {
+    "id": "chitchat_hi",
+    "messages": [{"role": "user", "content": "Hi"}],
+    "expected_route": "chitchat"
+  },
+  {
+    "id": "out_of_scope_weather",
+    "messages": [{"role": "user", "content": "weather in New York"}],
+    "expected_route": "out_of_scope"
+  },
+  {
+    "id": "count_brazil_2026",
+    "messages": [{"role": "user", "content": "How many incidents are there in Brazil in 2026?"}],
+    "expected_route": "structured"
+  }
+]

@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-api
+  labels:
+    app: chatbot-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-api
+  template:
+    metadata:
+      labels:
+        app: chatbot-api
+    spec:
+      containers:
+        - name: chatbot-api
+          image: <REGISTRY>/standard-chatbot:<TAG>
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - secretRef:
+                name: chatbot-runtime-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/v1/ready
+              port: 4000
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 4000
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chatbot-api
+spec:
+  selector:
+    app: chatbot-api
+  ports:
+    - name: http
+      port: 4000
+      targetPort: 4000
